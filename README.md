@@ -34,7 +34,7 @@ py -m pip install numpy matplotlib
 
 
 
-запуск через 
+запуск через
 
 py src/analysis.py
 
@@ -42,7 +42,9 @@ py src/analysis.py
 
 
 
+Дашборд DataLens:
 
+Публичная ссылка: https://datalens.yandex/fyhbj1ntoc8ax?\_share\_link=public
 
-
+Скриншот лежит в dashboard/dashboard.png
 
