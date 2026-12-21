@@ -50,6 +50,34 @@ def sum_srok(rows):
             d[t] = val
     return d
 
+def avg_obraz(rows):
+    sums = {}
+    counts = {}
+    for row in rows:
+        edu = row["Education"]
+        inc = v_chislo(row["ApplicantIncome"])
+        if edu in sums:
+            sums[edu] = sums[edu] + inc
+            counts[edu] = counts[edu] + 1
+        else:
+            sums[edu] = inc
+            counts[edu] = 1
+    result = {}
+    for edu in sums:
+        result[edu] = sums[edu] / counts[edu]
+    return result
+
+
+def avg_otn(rows):
+    total = 0.0
+    count = 0
+    for row in rows:
+        inc = v_chislo(row["ApplicantIncome"])
+        loan = v_chislo(row["LoanAmount"])
+        if inc > 0:
+            total = total + loan / inc
+            count = count + 1
+    return total / count
 
 def main():
     rows = load_csv("data/train.csv")
@@ -62,6 +90,8 @@ def main():
     top_raion = max_kat(odobr)
 
     sum_po_sroku = sum_srok(rows)
+    sred_po_obraz = avg_obraz(rows)
+    sred_otn = avg_otn(rows)
 
     print("Строк в файле:", n)
     print("Сумма дохода заявителей:", round(summa_dohod, 2))
@@ -70,6 +100,9 @@ def main():
     print("Сумма кредитов по срокам:")
     for t in sorted(sum_po_sroku):
         print(" ", t, "мес:", round(sum_po_sroku[t], 2))
+    print("Средний доход Graduate:", round(sred_po_obraz.get("Graduate", 0), 2))
+    print("Средний доход Not Graduate:", round(sred_po_obraz.get("Not Graduate", 0), 2))
+    print("Среднее отношение кредита к доходу:", round(sred_otn, 2))
 
 
 if __name__ == "__main__":
