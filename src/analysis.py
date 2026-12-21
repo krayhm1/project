@@ -1,5 +1,10 @@
 import numpy as np
 from load_data import load_csv
+import matplotlib.pyplot as plt
+from pathlib import Path
+
+charts = Path("charts")
+charts.mkdir(exist_ok=True)
 
 def v_chislo(s):
     if s == "":
@@ -142,6 +147,59 @@ def main():
 
     print('',table.shape)
     print('',table[:3, :2])
+
+
+    print('Графики')    
+    sroki = sorted(sum_po_sroku)
+    summy = []
+    for t in sroki:
+        summy.append(sum_po_sroku[t])
+
+    fig, ax = plt.subplots()
+    ax.plot(sroki, summy, marker="o")
+    ax.set_title("Сумма кредитов по срокам")
+    ax.set_xlabel("Срок, мес")
+    ax.set_ylabel("Сумма кредитов, тыс")
+    ax.grid(True)
+    fig.savefig("charts/01_loan_term.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
+
+    raiony = sorted(odobr)
+    kolvo = []
+    for r in raiony:
+        kolvo.append(odobr[r])
+
+    fig, ax = plt.subplots()
+    ax.bar(raiony, kolvo)
+    ax.bar_label(ax.containers[0])
+    ax.set_title("Одобрения по районам")
+    ax.set_xlabel("Район")
+    ax.set_ylabel("Одобрено заявок")
+    ax.set_ylim(0, max(kolvo) + 20)
+    ax.grid(True)
+    fig.savefig("charts/02_approvals_area.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
+  
+    fig, ax = plt.subplots()
+    ax.hist(values, bins=20)
+    ax.set_title("Распределение дохода заявителей")
+    ax.set_xlabel("Доход")
+    ax.set_ylabel("Число заявителей")
+    ax.grid(axis="y")
+    fig.savefig("charts/03_income_hist.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
+
+    fig, ax = plt.subplots()
+    ax.scatter(values, loan_values, s=70, alpha=0.7)
+    ax.set_title("Доход и сумма кредита")
+    ax.set_xlabel("Доход ед/мес")
+    ax.set_ylabel("Сумма кредита тыс.")
+    ax.grid(True)
+    fig.savefig("charts/04_income_loan.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
 
 
 if __name__ == "__main__":
