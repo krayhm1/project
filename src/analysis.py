@@ -1,12 +1,10 @@
 import numpy as np
 from load_data import load_csv
 
-
 def v_chislo(s):
     if s == "":
         return 0.0
     return float(s)
-
 
 def sum_stolb(rows, col):
     total = 0.0
@@ -14,11 +12,29 @@ def sum_stolb(rows, col):
         total = total + v_chislo(row[col])
     return total
 
-
 def avg_stolb(rows, col):
     total = sum_stolb(rows, col)
     return total / len(rows)
 
+def odobr_raion(rows):
+    d = {}
+    for row in rows:
+        if row["Loan_Status"] == "Y":
+            area = row["Property_Area"]
+            if area in d:
+                d[area] = d[area] + 1
+            else:
+                d[area] = 1
+    return d
+
+def max_kat(d):
+    best = ""
+    best_val = -1
+    for key in d:
+        if d[key] > best_val:
+            best_val = d[key]
+            best = key
+    return best
 
 def main():
     rows = load_csv("data/train.csv")
@@ -27,9 +43,13 @@ def main():
     summa_dohod = sum_stolb(rows, "ApplicantIncome")
     sred_dohod = avg_stolb(rows, "ApplicantIncome")
 
+    odobr = odobr_raion(rows)
+    top_raion = max_kat(odobr)
+
     print("Строк в файле:", n)
     print("Сумма дохода заявителей:", round(summa_dohod, 2))
     print("Средний доход заявителя:", round(sred_dohod, 2))
+    print("Район с наибольшим числом одобрений:", top_raion)
 
 
 if __name__ == "__main__":
