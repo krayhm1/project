@@ -118,5 +118,31 @@ def main():
         f.write("Среднее отношение кредита к доходу: " + str(round(sred_otn, 2)) + "\n")
 
 
+    incomes = []
+    for row in rows:
+        incomes.append(v_chislo(row["ApplicantIncome"]))
+    values = np.array(incomes)
+
+    print("\nNumPy:")
+    print('',values.shape)
+    print('',values.mean(), values.max())
+
+    above_average = values[values > values.mean()]
+    print('',len(above_average))
+
+    loans = []
+    for row in rows:
+        loans.append(v_chislo(row["LoanAmount"]))
+    loan_values = np.array(loans)
+
+    pairs = []
+    for i in range(len(values)):
+        pairs.append([values[i], loan_values[i]])
+    table = np.array(pairs)
+
+    print('',table.shape)
+    print('',table[:3, :2])
+
+
 if __name__ == "__main__":
     main()
