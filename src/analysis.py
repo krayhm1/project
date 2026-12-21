@@ -105,5 +105,18 @@ def main():
     print("Среднее отношение кредита к доходу:", round(sred_otn, 2))
 
 
+    with open("results/answers.txt", "w", encoding="utf-8") as f:
+        f.write("Строк в файле: " + str(n) + "\n")
+        f.write("Сумма дохода заявителей: " + str(round(summa_dohod, 2)) + "\n")
+        f.write("Средний доход заявителя: " + str(round(sred_dohod, 2)) + "\n")
+        f.write("Район с наибольшим числом одобрений: " + top_raion + "\n")
+        f.write("Сумма кредитов по срокам:\n")
+        for t in sorted(sum_po_sroku):
+            f.write("  " + str(t) + " мес: " + str(round(sum_po_sroku[t], 2)) + "\n")
+        f.write("Средний доход Graduate: " + str(round(sred_po_obraz.get("Graduate", 0), 2)) + "\n")
+        f.write("Средний доход Not Graduate: " + str(round(sred_po_obraz.get("Not Graduate", 0), 2)) + "\n")
+        f.write("Среднее отношение кредита к доходу: " + str(round(sred_otn, 2)) + "\n")
+
+
 if __name__ == "__main__":
     main()
