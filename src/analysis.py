@@ -36,6 +36,21 @@ def max_kat(d):
             best = key
     return best
 
+def sum_srok(rows):
+    d = {}
+    for row in rows:
+        t = v_chislo(row["Loan_Amount_Term"])
+        if t == 0:
+            continue
+        t = int(t)
+        val = v_chislo(row["LoanAmount"])
+        if t in d:
+            d[t] = d[t] + val
+        else:
+            d[t] = val
+    return d
+
+
 def main():
     rows = load_csv("data/train.csv")
 
@@ -46,10 +61,15 @@ def main():
     odobr = odobr_raion(rows)
     top_raion = max_kat(odobr)
 
+    sum_po_sroku = sum_srok(rows)
+
     print("Строк в файле:", n)
     print("Сумма дохода заявителей:", round(summa_dohod, 2))
     print("Средний доход заявителя:", round(sred_dohod, 2))
     print("Район с наибольшим числом одобрений:", top_raion)
+    print("Сумма кредитов по срокам:")
+    for t in sorted(sum_po_sroku):
+        print(" ", t, "мес:", round(sum_po_sroku[t], 2))
 
 
 if __name__ == "__main__":
